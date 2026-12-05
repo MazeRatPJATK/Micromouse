@@ -20,28 +20,23 @@ Controller::Controller(ISensors& sensors, MotionController& motionController)
       mapper(map, motionController, sensors, [this](Command cmd) {
           enqueCommand(cmd);
       }),
-
-      solver(),
-      positionEstimator(sensors)
+      positionEstimator(sensors),
+      a_star()
 {
     controllerState = ControllerState::IDLE;
 }
 
 
-void Controller::step(){
-
-      
+void Controller::step(){ 
 //    std::cout << "im stepping " << std::endl;;
 
-    positionEstimator.updateAngleEstimation();
-    positionEstimator.updateCoordinateEstimation();
+    // positionEstimator.updateAngleEstimation();
+    // positionEstimator.updateCoordinateEstimation();
 
-    mapper.step();
-    applyCommands();
-    motionController.step();
- 
-    
-    return;
+    // mapper.step();
+    // applyCommands();
+    // motionController.step();
+    a_star.step();
 }
 
 void Controller::applyCommands(){

@@ -79,6 +79,7 @@ CXX_SOURCES = \
   src/PositionEstimator.cpp \
   src/Algorithms/Map.cpp \
   src/Util/Util.cpp \
+  src/Algorithms/PathfindingAlghorithms/a_star.cpp \
 
 
 # Include directories

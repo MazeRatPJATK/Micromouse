@@ -4,8 +4,6 @@
 #include "./util/Util.hpp"
 #include "SpatialData.hpp"
 
-
-
 class MotionController{
     public:
         MotionController(IMotors& motors, ISensors& sensors);

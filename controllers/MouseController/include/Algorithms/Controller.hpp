@@ -5,7 +5,7 @@
 
 #include "Map.hpp"
 #include "Mapping.hpp"
-#include "Solving.hpp"
+#include "PathfindingAlghorithms/a_star.hpp"
 #include "../MotionController.hpp"
 #include "../Interfaces/ISensors.hpp"
 #include "../PositionEstimator.hpp"
@@ -35,9 +35,9 @@ class Controller{
         MotionController& motionController;
         ISensors& sensors;
         Mapping mapper;
-        Solving solver;
         PositionEstimator positionEstimator;
         ControllerState controllerState;
+        a_star a_star;
 
 
 
