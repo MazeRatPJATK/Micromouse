@@ -133,8 +133,8 @@ int main(void)
     WebotsMotors motors = WebotsMotors(robot);
 
   #else
-      StmSensors sensors = StmSensors(&hadc1,&htim2);
-      StmMotors motors = StmMotors();
+      StmSensors sensors = StmSensors(&hadc1,&htim2,&htim3,&htim1);
+      StmMotors motors = StmMotors(&htim4);
   #endif
     
   MotionController  motionController = MotionController(motors, sensors);
@@ -144,24 +144,40 @@ int main(void)
       while(robot->step(timeStep) != -1){
 
   #else
+  HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
 
+  // HAL_GPIO_WritePin(GPIOB, GPIO_PIN_15, GPIO_PIN_SET);   // bridge enable
+  // __HAL_TIM_SET_AUTORELOAD(&htim4, 999);
+
+
+
+// GPIO_InitTypeDef GPIO_InitStruct = {0};
+//     GPIO_InitStruct.Pin = GPIO_PIN_3;
+// GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+// GPIO_InitStruct.Pull = GPIO_NOPULL;
+// GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+// HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+// HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, GPIO_PIN_SET);
 
     while(1){ 
-  #endif
-    std::array<float , 4> rd = sensors.getDistanceReadings();
+   
+  #endif  
+    int16_t counter = (int16_t)__HAL_TIM_GET_COUNTER(&htim3);
+   
 
-  char msg[100];
-  // char msg[] = "abc\r\n";
+  // char msg[100];
+  // char msg[] = "speed\r\n";
 
-  snprintf(msg, sizeof(msg),
-         "abcdchange %.2f %.2f %.2f %.2f\r\n",
-         rd[0], rd[1], rd[2], rd[3]);
-    HAL_UART_Transmit(&huart3,
-                  (uint8_t*)msg,
-                  strlen(msg),
-                  HAL_MAX_DELAY);
+  // snprintf(msg, sizeof(msg),
+  //        "counter:  %d \r\n",
+  //        counter);
+  //   HAL_UART_Transmit(&huart3,
+  //                 (uint8_t*)msg,
+  //                 strlen(msg),
+  //                 HAL_MAX_DELAY);
 
-    HAL_Delay(500);
+    HAL_Delay(30);
+    // motors.powerEngines(0,0);
     controller.step();  
   }
 
@@ -287,7 +303,7 @@ static void MX_TIM1_Init(void)
   htim1.Instance = TIM1;
   htim1.Init.Prescaler = 0;
   htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim1.Init.Period = 65535;
+  htim1.Init.Period = 999;
   htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim1.Init.RepetitionCounter = 0;
   htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;

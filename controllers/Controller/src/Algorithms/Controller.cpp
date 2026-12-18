@@ -25,9 +25,7 @@ Controller::Controller(ISensors& sensors, MotionController& motionController)
 }
 
 
-void Controller::step(){
-
-      
+void Controller::step(){  
 
     positionEstimator.updateAngleEstimation();
     positionEstimator.updateCoordinateEstimation();

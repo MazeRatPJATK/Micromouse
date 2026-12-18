@@ -87,8 +87,8 @@ void MotionController::adjustAngle() {
 
     // --- PD controller ---
 
-    constexpr float kp = 6.0f;
-    constexpr float kd = 0.5f;
+    constexpr float kp = 600.0f;
+    constexpr float kd = 100.5f;
 
 
     float derivative = (error - previousError) / (0.016f);
@@ -96,7 +96,7 @@ void MotionController::adjustAngle() {
     float turn = kp * error + kd * derivative ;
 
   
-    constexpr float maxTurn = 3.0f;
+    constexpr float maxTurn = 700.0f;
     constexpr float minTurn = 0.02f;
 
     if (turn > maxTurn)

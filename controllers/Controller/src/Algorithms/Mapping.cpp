@@ -41,33 +41,36 @@ void Mapping::step(){
         //  
     // } 
 
-    if (firstStep) {
-        map.putOuterWalls();
-    }
+    // if (firstStep) {
+    //     map.putOuterWalls();
+    // }
     
 
-    if(exploreStartingTile){  
+    // if(exploreStartingTile){  
         // enqueCommandCallback({4,1.57,0,0,nullptr});
-        // enqueCommandCallback({2,3.14,0,0,nullptr});
+        // enqueComm// HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_1);
+// HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_2);
+// HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_3);
+// HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_4);andCallback({2,3.14,0,0,nullptr});
         // enqueCommandCallback({2,-1.57,0,0,nullptr});
         // enqueCommandCallback({4, 1.57, 0, 0, [this]() { this->rightHandAlgorithm(); }}); 
         
-        mapForwardCell(translateToGridCoordinate(spatialData.x, spatialData.y));
+        // mapForwardCell(translateToGridCoordinate(spatialData.x, spatialData.y));
         // enqueCommandCallback({4, 1.57, 0, 0, [this]() { this->leftHandAlgorithm(); }});
-        enqueCommandCallback({4, 1.57, 0, 0, [this]() { this->determineAndCallAlgorithm(); }});
-        exploreStartingTile = false;
-    }
+        // enqueCommandCallback({4, 1.57, 0, 0, [this]() { this->determineAndCallAlgorithm(); }});
+        // exploreStartingTile = false;
+    // }
 
+    enqueCommandCallback({600,1.57,0,0,nullptr});
+    // updateMap();
 
-    updateMap();
+    // if (firstStep) {
+    //     firstStep = false;
+    // }
 
-    if (firstStep) {
-        firstStep = false;
-    }
-
-    if (movedFromStartingTile == false && (std::round(spatialData.x / GRID_CELL_SIZE) != 0 || std::round(spatialData.y / GRID_CELL_SIZE) != 0)) {
-        movedFromStartingTile = true;
-    }
+    // if (movedFromStartingTile == false && (std::round(spatialData.x / GRID_CELL_SIZE) != 0 || std::round(spatialData.y / GRID_CELL_SIZE) != 0)) {
+    //     movedFromStartingTile = true;
+    // }
     
 }
 
